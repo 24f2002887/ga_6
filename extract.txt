@@ -1,0 +1,23 @@
+Method: AI agent extraction (reproducible agent instructions)
+
+Instructions given to the agent:
+
+---
+Open the assigned chart page (Revenue Observatory, "Daily revenue").
+1. Read the Assignment ID shown on the page and copy it exactly.
+2. For each date button D01 through D12, click it, wait for the value to
+   update, and read the exact whole-dollar USD value shown next to the date
+   label. The value is rendered in a pixel font, so zoom in or screenshot it
+   and double-check look-alike digits (3/8, 1/7, 5/6). Do not estimate from
+   the axis or the plotted line.
+3. Click each date a second time and confirm the value matches. If it
+   differs, re-read until two reads agree.
+4. Output only a JSON object in this form, with plain integers (no commas,
+   no $ sign) and all 12 dates present:
+   {"assignment": "<ASSIGNMENT_ID>", "values": {"D01": <int>, ..., "D12": <int>}}
+5. Do not include sign-in links, tokens or emails in the output.
+---
+
+Post-processing: I reviewed the agent's output, saved it as report.json,
+and committed report.json, README.md and extract.txt together in one commit
+to a public GitHub repo.
