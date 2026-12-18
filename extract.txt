@@ -1,23 +1,44 @@
-Method: AI agent extraction (reproducible agent instructions)
+EXTRACTION INSTRUCTIONS: Daily revenue chart (Revenue Observatory)
 
-Instructions given to the agent:
+STEPS
 
----
-Open the assigned chart page (Revenue Observatory, "Daily revenue").
-1. Read the Assignment ID shown on the page and copy it exactly.
-2. For each date button D01 through D12, click it, wait for the value to
-   update, and read the exact whole-dollar USD value shown next to the date
-   label. The value is rendered in a pixel font, so zoom in or screenshot it
-   and double-check look-alike digits (3/8, 1/7, 5/6). Do not estimate from
-   the axis or the plotted line.
-3. Click each date a second time and confirm the value matches. If it
-   differs, re-read until two reads agree.
-4. Output only a JSON object in this form, with plain integers (no commas,
-   no $ sign) and all 12 dates present:
-   {"assignment": "<ASSIGNMENT_ID>", "values": {"D01": <int>, ..., "D12": <int>}}
-5. Do not include sign-in links, tokens or emails in the output.
----
+1. Open your assigned chart page (use the personal link provided by
+   the course page). Do not copy that link, or any token or sign-in
+   detail, into this repository.
 
-Post-processing: I reviewed the agent's output, saved it as report.json,
-and committed report.json, README.md and extract.txt together in one commit
-to a public GitHub repo.
+2. Note the Assignment ID printed at the top of the page, next to
+   "Assignment ID:". It is a 24-character hex string. It goes in the
+   "assignment" field of report.json.
+
+3. Week 1 is selected by default and shows D01 to D06.
+   For each date, click its button (or its bar) below the chart.
+   The line under the buttons then reads "<date> - USD <number>".
+   The number is drawn in a pixel-style font, so read every digit
+   carefully (for example 3 vs 8, 1 vs 7, 0 vs 6). Record the whole
+   dollar integer exactly as shown.
+
+4. Use the "Week" dropdown to select Week 2. It shows D07 to D12.
+   Repeat step 3 for each of those dates.
+
+5. Build report.json with this shape, using plain integers (no
+   quotes, commas, or $ signs):
+
+   {"assignment":"<ASSIGNMENT_ID>","values":{"D01":<int>,"D02":<int>,
+   "D03":<int>,"D04":<int>,"D05":<int>,"D06":<int>,"D07":<int>,
+   "D08":<int>,"D09":<int>,"D10":<int>,"D11":<int>,"D12":<int>}}
+
+   All 12 date codes must be present. Missing or incorrect values
+   earn no marks.
+
+6. Sanity check: each value should be roughly consistent with its
+   bar height (for example, a bar just under 100k should be in the
+   90,000s). This is only a check for misread digits, never a
+   substitute for reading the exact number.
+
+7. Commit report.json, README.md and extract.txt together in one
+   commit to a public GitHub repo. Make sure no sign-in links,
+   tokens or student emails are included.
+
+8. Open report.json on GitHub, press "y" to switch to the permalink
+   (it contains the full 40-character commit ID, not a branch name),
+   and submit that URL in the grading form.
