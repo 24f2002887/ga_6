@@ -1,7 +1,4 @@
 # Daily revenue report
+Exact whole-dollar revenue for dates D01-D12, read from the Revenue Observatory chart.
+Values are in report.json. Steps to reproduce are in extract.txt.
 
-Exact daily revenue values (whole USD) for 12 dates across two weeks,
-read from the Revenue Observatory chart.
-
-- `report.json`: assignment ID and the 12 values
-- `extract.txt`: how the values were extracted
